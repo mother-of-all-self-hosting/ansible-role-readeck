@@ -65,6 +65,7 @@
               {{ readeck_container_network }}
           register: readeck_network_deletion_result
           changed_when: readeck_container_network in readeck_network_deletion_result.stdout
+          failed_when: readeck_network_deletion_result.rc != 0 and 'not found' not in readeck_network_deletion_result.stderr
 
 - name: Check existence of Readeck local data path
   ansible.builtin.stat:
