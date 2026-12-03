@@ -49,6 +49,10 @@ Currently these testing scenarios are available:
 
 Tests a standard Readeck installation.
 
+### `default-stale-container`
+
+Tests that Readeck is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
+
 ### `postgres`
 
 Tests a standard Readeck installation with the Postgres database.
