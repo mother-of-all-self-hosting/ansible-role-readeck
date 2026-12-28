@@ -21,6 +21,8 @@
     - { "old": "readeck_systemd_wanted_systemd_services_list_auto", "new": "readeck_systemd_wanted_services_list_auto" }
     - { "old": "readeck_systemd_wanted_systemd_services_list_custom", "new": "readeck_systemd_wanted_services_list_custom" }
     - { "old": "readeck_http_header_content_permission_policy", "new": "readeck_http_header_permissions_policy" }
+    - { "old": "readeck_container_labels_traefik_compression_middleware_enabled", "new": "readeck_container_labels_traefik_middleware_compression_enabled" }
+    - { "old": "readeck_container_labels_traefik_compression_middleware_name", "new": "readeck_container_labels_traefik_middleware_compression_name" }
     - { "old": "readeck_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
     - { "old": "readeck_http_header_xss_protection", "new": "<removed> (deprecated; use readeck_http_header_content_security_policy instead)" }
     - { "old": "readeck_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
@@ -104,6 +106,7 @@
         - { "name": "readeck_container_labels_traefik_hostname", when: true }
         - { "name": "readeck_container_labels_traefik_path_prefix", when: true }
         - { "name": "readeck_container_labels_traefik_middleware_basic_auth_users", when: "{{ readeck_container_labels_traefik_middleware_basic_auth_enabled }}" }
+        - { "name": "readeck_container_labels_traefik_middleware_compression_name", when: "{{ readeck_container_labels_traefik_middleware_compression_enabled }}" }
 
     # We ensure it doesn't end with a slash, because we handle both (slash and no-slash).
     # Knowing that `readeck_container_labels_traefik_path_prefix` does not end with a slash
